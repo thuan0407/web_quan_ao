@@ -33,9 +33,6 @@ class BaseController
 
     // Địa chỉ
     protected $diaChiModel;
-    protected $chiTietQuanHuyenModel;
-    protected $chiTietXaModel;
-    protected $chiTietSoNhaDuongModel;
 
     public function __construct()
     {
@@ -70,9 +67,6 @@ class BaseController
 
         // Địa chỉ
         $this->diaChiModel              = new DiaChiModel();
-        $this->chiTietQuanHuyenModel    = new ChiTietQuanHuyenModel();
-        $this->chiTietXaModel            = new ChiTietXaModel();
-        $this->chiTietSoNhaDuongModel    = new ChiTietSoNhaDuongModel();
     }
 
 }

@@ -35,6 +35,7 @@ $quyen = $admin['quyen'];
                 <li><a href="?action=quan_ly_nhan_vien">Quản lý nhân viên</a></li>
                 <li><a href="?action=quan_ly_danh_muc">Quản lý danh mục</a></li>
                 <li><a href="?action=quan_ly_san_pham">Quản lý sản phẩm</a></li>
+                <li><a href="?action=quan_ly_tk_khach">Quản lý tài khoản khách</a></li>
 
                 <li><a href="#">Quản lý tài khoản</a></li>
                 <li><a href="#">Quản lý chốt đơn</a></li>

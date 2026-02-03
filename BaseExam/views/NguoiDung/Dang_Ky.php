@@ -71,10 +71,35 @@
                 cursor: pointer;
                 color:red;
             }
+            .sdt{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .nut{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .nut button ,.nut a{
+                background-color: pink;
+                border-radius: 10px !important;
+                padding:10px 20px;
+                border:none;
+                color:white;
+            }
+
         </style>
 </head>
 <body>
+    
     <form action="" method="POST" enctype="multipart/form-data">
+
+        <?php if(isset($_SESSION['thong_bao'])):?>
+        <div id="thong_bao" class="alert alert-success"><?= $_SESSION['thong_bao'] ?></div>
+        <?php unset($_SESSION['thong_bao'])?>
+        <?php endif;?>
+
         <h1>Đăng ký</h1>
         <input type="ten" placeholder="Nhập tên" id="ten"  name="ten" class="form-control mb-3">
         <span id="loi_ten"></span>
@@ -82,17 +107,20 @@
         <input type="email" placeholder="Nhập email" id="email"  name="email" class="form-control mb-3">
         <span id="loi_email"></span>
 
-        <div class="password-box">
-            <input type="password" placeholder="Nhập mật khẩu" id="mat_khau" name="mat_khau" class="form-control mb-3">
-            <span onclick="nhap()" id="mat">👁️</span>
+       <div class="password-box">
+            <input type="password" id="mat_khau" name="mat_khau" class="form-control mb-3" placeholder="Mật khẩu" autocomplete="new-password">
+            <span onclick="togglePass('mat_khau', this)">👁️</span>
         </div>
         <span id="loi_mat_khau"></span>
 
         <div class="password-box">
-            <input type="password" placeholder="Nhập lại mật khẩu" id="nhap_lai_mat_khau" name="nhap_lai_mat_khau" class="form-control mb-3">
-            <span onclick="nhap()" id="mat">👁️</span>
+            <input type="password" id="nhap_lai_mat_khau" class="form-control mb-3" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+            <span onclick="togglePass('nhap_lai_mat_khau', this)">👁️</span>
         </div>
         <span id="loi_nhap_lai_mat_khau"></span>
+
+        <input type="text" id="sdt" name="sdt" class="form-control mb-3 input2" placeholder="+84: Nhập số điện thoại">
+        <span id="loi_sdt"></span>
 
         <input type="file" placeholder="Nhập ảnh" id="anh" name="anh" class="form-control mb-3">
         <span id="loi_anh"></span>
@@ -113,25 +141,24 @@
         <input type="text" class="form-control mb-3" placeholder="Số nhà, tên đường" name="duong_so_nha" id="street" />
         <span id="loi_duong_so_nha"></span>
 
-        <div>
+        <div class="nut">
             <a href="?action=DangNhapNguoiDung">Đăng Nhập</a>
+            <button type="button" name="dangKy" onclick="kiem_tra()" class="mb-3">Đăng ký</button>
         </div>
 
-        <button type="button" name="dangKy" onclick="kiem_tra()" class="btn btn-primary mb-3">Đăng ký</button>
+        
     </form>
 </body>
 </html>
 <script>
-    function nhap(){
-        const pass = document.getElementById('password');
-        const mat  = document.getElementById('mat');
-        if(pass.type =="password"){
+    function togglePass(inputId, eye){
+        const pass = document.getElementById(inputId);
+        if(pass.type === "password"){
             pass.type = "text";
-            mat.innerHTML ='🙈';
+            eye.innerHTML = "🙈";
         }else{
-             pass.type = "password";
-             mat.innerHTML ='👁️';
-
+            pass.type = "password";
+            eye.innerHTML = "👁️";
         }
     }
 
@@ -147,6 +174,7 @@
         const tinh              = document.getElementById("province").value.trim();
         const xa                = document.getElementById("ward").value.trim();
         const duong_so_nha      = document.getElementById("street").value.trim();
+        const sdt               = document.getElementById("sdt").value.trim();
 
         //xóa thông báo lỗi
         document.querySelectorAll("span[id^='loi_']").forEach(span=>{
@@ -154,29 +182,45 @@
         });
         let k_tra = true;
 
-        if(ten===""){document.getElementById("loi_ten").innerHTML="Không được bỏ trống"; k_tra = false;}
+        if(ten===""){document.getElementById("loi_ten").innerHTML="Không được bỏ trống!"; k_tra = false;}
         if(mat_khau===""){
-            document.getElementById("loi_mat_khau").innerHTML="Không được bỏ trống"; k_tra = false;
+            document.getElementById("loi_mat_khau").innerHTML="Không được bỏ trống!"; k_tra = false;
         }else if(mat_khau.length<6){
-            document.getElementById("loi_mat_khau").innerHTML="Mật khẩu ít nhất 6 ký tự"; k_tra = false;
+            document.getElementById("loi_mat_khau").innerHTML="Mật khẩu ít nhất 6 ký tự!"; k_tra = false;
+        }else if(mat_khau.length >50){
+            document.getElementById("loi_mat_khau").innerHTML="Mật khẩu quá dài!"; k_tra = false;
         }
         if(nhap_lai_mat_khau===""){
-            document.getElementById("loi_nhap_lai_mat_khau").innerHTML="Không được bỏ trống"; k_tra = false;
+            document.getElementById("loi_nhap_lai_mat_khau").innerHTML="Không được bỏ trống!"; k_tra = false;
         }else if(nhap_lai_mat_khau !== mat_khau){
             document.getElementById("loi_nhap_lai_mat_khau").innerHTML="Mật khẩu không trùng nhau!"; k_tra = false;
         }
-        if(email===""){document.getElementById("loi_email").innerHTML="Không được bỏ trống"; k_tra = false;}
-        if(anh===""){document.getElementById("loi_anh").innerHTML="Không được bỏ trống"; k_tra = false;}
-        if(ngay_sinh===""){document.getElementById("loi_ngay_sinh").innerHTML="Không được bỏ trống"; k_tra = false;}
-        if(tinh===""){document.getElementById("loi_tinh").innerHTML="Không được bỏ trống"; k_tra = false;}
-        if(xa===""){document.getElementById("loi_xa").innerHTML="Không được bỏ trống"; k_tra = false;}
-        if(duong_so_nha===""){document.getElementById("loi_duong_so_nha").innerHTML="Không được bỏ trống"; k_tra = false;}
+        if(email===""){document.getElementById("loi_email").innerHTML="Không được bỏ trống!"; k_tra = false;}
+        if(anh===""){document.getElementById("loi_anh").innerHTML="Không được bỏ trống!"; k_tra = false;}
+        if(ngay_sinh===""){document.getElementById("loi_ngay_sinh").innerHTML="Không được bỏ trống!"; k_tra = false;}
+        if(tinh===""){document.getElementById("loi_tinh").innerHTML="Không được bỏ trống!"; k_tra = false;}
+        if(xa===""){document.getElementById("loi_xa").innerHTML="Không được bỏ trống!"; k_tra = false;}
+        if(duong_so_nha===""){document.getElementById("loi_duong_so_nha").innerHTML="Không được bỏ trống!"; k_tra = false;}
+        if(sdt===""){
+            document.getElementById("loi_sdt").innerHTML="Không được bỏ trống!"; k_tra = false;
+        }else if(isNaN(sdt)){
+            document.getElementById("loi_sdt").innerHTML="Không phải số!"; k_tra = false;
+        }else if(sdt.length !==10){
+            document.getElementById("loi_sdt").innerHTML="Số điện thoại phải đủ 10 số!"; k_tra = false;
+        }
 
         if(k_tra){
-            console(email,ten,ngay_sinh,anh,xa,tinh,duong_so_nha,mat_khau,mat_khau_nhap_lai);
+            document.querySelector("form").submit();
         }
     }
 
+    //ngắt thông báo
+    const thong_bao = document.getElementById("thong_bao");
+    if(thong_bao){
+        setTimeout(()=>{
+            thong_bao.style.display = "none";
+        },3000);
+    }
 
     
 </script>

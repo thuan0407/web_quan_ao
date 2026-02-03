@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../controllers/BaseController.php';
 require_once __DIR__ . '/../controllers/Admin/AdminController.php';
 require_once __DIR__ . '/../controllers/Admin/SanPhamController.php';
+require_once __DIR__ . '/../controllers/Admin/KhachHangController.php';
 
 require_once __DIR__ . '/../controllers/GiaoHang/GiaoHangController.php';
 require_once __DIR__ . '/../controllers/NguoiDung/NguoiDungController.php';
@@ -55,9 +56,17 @@ match ($action) {
             'sua_tt_size'           => (new SanPhamController)->sua_tt_size($id,$id_k,$id_sp),
             'xoa_mau'               => (new SanPhamController)->xoa_mau($id_k, $id_sp),
 
+        //quản lý tài khoản khách hàng
+            'quan_ly_tk_khach'       => (new KhachHangController)->quan_ly_tk_khach(),
+            'khoa_tk'                => (new KhachHangController)->khoa_tk($id),
+            'mo_khoa_tk'             => (new KhachHangController)->mo_khoa_tk($id),
+            'chi_tiet_nguoi_dung'    => (new KhachHangController)->chi_tiet_nguoi_dung($id),
+        
+
             
 
-    //người dùng
+    //người dùng  
+        'trang_chu'            => (new NguoiDungController)->trang_chu(),
 
 
 

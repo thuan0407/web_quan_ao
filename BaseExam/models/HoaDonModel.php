@@ -8,6 +8,7 @@ class HoaDon {
     public $id_giao_hang;
     public $id_admin;
     public $id_nguoi_dung;
+    public $id_dia_chi;
 }
 
 class HoaDonModel extends BaseModel {

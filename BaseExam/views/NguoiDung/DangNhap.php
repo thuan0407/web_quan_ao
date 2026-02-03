@@ -32,7 +32,7 @@
                 padding-right: 40px; /* chừa chỗ cho icon mắt */
             }
             h1{
-                color:blue !important;
+                color:pink !important;
                 margin:20px !important;
             }
             a{
@@ -71,23 +71,41 @@
             }
             span{
                 cursor: pointer;
+                color:red;
+            }
+            button{
+                background-color: pink;
+                color:white;
+                border-radius: 5px !important;
+                border:none;
+                padding:10px 20px;
+            }
+            button:hover{
+                background-color:rgb(232, 138, 154) ;
+            }
+            a{
+                color:pink !important;
             }
         </style>
 </head>
 <body>
     <form action="" method="POST" enctype="multipart/form-data">
         <h1>Đăng nhập </h1>
-        <input type="text" placeholder="Nhập email"  name="email" require class="form-control mb-3">
+        <input type="text" placeholder="Nhập email" id="email"  name="email" require class="form-control mb-3">
+        <span id="loi_email"></span>
+
         <div class="password-box">
-            <input type="password" placeholder="Nhập mật khẩu" id="password" name="mat_khau" require class="form-control mb-3">
+            <input type="password" placeholder="Nhập mật khẩu" id="mat_khau" name="mat_khau" require class="form-control mb-3">
             <span onclick="nhap()" id="mat">👁️</span>
         </div>
+        <span id="loi_mat_khau"></span>
+
         <div>
             <a href="">Quên mật khẩu</a>
             <a href="?action=DangKyNguoiDung">Đăng ký</a>
         </div>
 
-        <button type="submit" name="dangNhap" class="btn btn-primary mb-3">Đăng nhập</button>
+        <button type="button" onclick="kiem_tra()" name="dangNhap">Đăng nhập</button>
     </form>
 </body>
 </html>
@@ -101,7 +119,33 @@
         }else{
              pass.type = "password";
              mat.innerHTML ='👁️';
-
         }
+    }
+
+    function kiem_tra(){
+        const email    = document.getElementById("email").value.trim();
+        const mat_khau = document.getElementById("mat_khau").value.trim();
+
+        // biến kiểm tra
+        let k_tra = true
+
+        // xóa thông báo lỗi
+        document.querySelectorAll("span").forEach(span=>{
+            span.innerHTML = "";
+        })
+
+        if(email ==""){
+            document.getElementById("loi_email").innerHTML = "Không được bỏ trống email";
+            k_tra = false
+        }
+        if(mat_khau ==""){
+            document.getElementById("loi_mat_khau").innerHTML = "Không được bỏ trống mật khẩu";
+            k_tra = false
+        }
+
+        if(k_tra){
+            document.querySelector("form").submit()
+        }
+
     }
 </script>

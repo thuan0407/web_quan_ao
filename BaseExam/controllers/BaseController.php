@@ -11,6 +11,7 @@ class BaseController
     protected $sanPhamModel;
     protected $mauModel;
     protected $sizeModel;
+    protected $sizeChiTietModel;
     protected $anhModel;
     protected $videoModel;
 
@@ -43,12 +44,13 @@ class BaseController
         $this->nguoiDungModel   = new NguoiDungModel();
 
         // Sản phẩm
-        $this->danhMucModel     = new DanhMucModel();
-        $this->sanPhamModel     = new SanPhamModel();
-        $this->mauModel         = new MauModel();
-        $this->sizeModel        = new SizeModel();
-        $this->anhModel         = new AnhModel();
-        $this->videoModel       = new VideoModel();
+        $this->danhMucModel       = new DanhMucModel();
+        $this->sanPhamModel       = new SanPhamModel();
+        $this->mauModel           = new MauModel();
+        $this->sizeModel          = new SizeModel();
+        $this->sizeChiTietModel   = new SizeChiTietModel();
+        $this->anhModel           = new AnhModel();
+        $this->videoModel         = new VideoModel();
 
         // Đơn hàng
         $this->gioHangModel         = new GioHangModel();
